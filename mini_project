@@ -1,0 +1,80 @@
+orders = [
+    {"IDDH": "DH01", "TenKH": "MinhTriet", "NgayDat": "2024-04-10", "TongTien": 1500000, "TrangThai": "Chua thanh toan"},
+    {"IDDH": "DH02", "TenKH": "BaoNgoc", "NgayDat": "2024-04-11", "TongTien": 2000000, "TrangThai": "Da thanh toan"}
+]
+
+def xem_danh_sach():
+    if not orders:
+        print("Thong bao: Chua co don hang nao!")
+    else:
+        print("=== DANH SACH DON HANG ===")
+        for dh in orders:
+            print(f"ID: {dh['IDDH']} | Ten KH: {dh['TenKH']}")
+            print(f"Ngay dat: {dh['NgayDat']} | Tong tien: {dh['TongTien']:,} VND | Trang thai: {dh['TrangThai']}")
+            print("-" * 40)
+
+def them_don_hang():
+    iddh = input("Nhap ID don hang: ").strip()
+    for dh in orders:
+        if dh["IDDH"] == iddh:
+            print("Thong bao: Ma don hang da ton tai trong he thong! (ERR-01)")
+            return
+    tenkh = input("Nhap ten KH: ").strip()
+    ngaydat = input("Nhap ngay dat hang (YYYY-MM-DD): ").strip()
+    try:
+        tongtien = int(input("Nhap tong tien: "))
+    except ValueError:
+        print("Loi: Tong tien phai la so nguyen!")
+        return
+    trangthai = input("Nhap trang thai: ").strip()
+    orders.append({"IDDH": iddh, "TenKH": tenkh, "NgayDat": ngaydat, "TongTien": tongtien, "TrangThai": trangthai})
+    print(f"Thong bao: Don hang ({iddh}) da duoc tao thanh cong!")
+
+def cap_nhat_trang_thai():
+    iddh = input("Nhap ma don hang: ").strip()
+    for dh in orders:
+        if dh["IDDH"] == iddh:
+            trangthai_moi = input("Nhap trang thai moi: ").strip()
+            dh["TrangThai"] = trangthai_moi
+            print(f"Thong bao: Don hang ({iddh}) da duoc cap nhat thanh cong!")
+            return
+    print(f"Thong bao: Khong tim thay don hang voi ma ({iddh})! (ERR-04)")
+
+def tinh_doanh_thu():
+    print("==> TINH TONG DOANH THU <==")
+    tong = sum(dh["TongTien"] for dh in orders)
+    if tong >= 100_000_000:
+        chiet_khau = tong * 0.05
+        tong_sau_ck = tong - chiet_khau
+    else:
+        tong_sau_ck = tong
+    print(f"Tong doanh thu (chua tinh chiet khau): {tong:,} VND")
+    print(f"Tong doanh thu (da tinh chiet khau): {tong_sau_ck:,} VND")
+
+def thoat():
+    print("Cam on ban da su dung phan mem!")
+    exit()
+
+def menu():
+    while True:
+        print("\nQUAN LY DON HANG - ORDER MANAGEMENT")
+        print("1. Xem danh sach don hang")
+        print("2. Them don hang moi")
+        print("3. Cap nhat trang thai don hang")
+        print("4. Tinh tong doanh thu & chiet khau")
+        print("5. Thoat chuong trinh")
+        chon = input("Moi ban chon chuc nang (1-5): ").strip()
+        if chon == "1":
+            xem_danh_sach()
+        elif chon == "2":
+            them_don_hang()
+        elif chon == "3":
+            cap_nhat_trang_thai()
+        elif chon == "4":
+            tinh_doanh_thu()
+        elif chon == "5":
+            thoat()
+        else:
+            print("Lua chon khong hop le, vui long nhap lai!")
+
+menu()
